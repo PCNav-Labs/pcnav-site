@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import {
   ArrowLeft,
-  Download,
   ShieldAlert,
   ShieldOff,
   TriangleAlert,
@@ -121,16 +120,44 @@ function BetaReleasePage() {
           <Card className="border-border/70 shadow-none">
             <CardContent className="p-8">
               <h2 className="text-xl font-semibold">Download</h2>
-              <div className="mt-6">
-                <Button
-                  asChild
-                  size="lg"
-                  className="h-auto min-h-10 w-full whitespace-normal sm:w-auto"
-                >
-                  <a href={INSTALLER.url}>
-                    <Download /> Download for Windows
+              {/* RR-55 beta containment (Owner OD-K1, 2026-12-03): the installer download button is replaced by the
+                  Owner-approved beta safety notice and a link to the GitHub release page. Partial containment only:
+                  the release, its installer and its corresponding source remain available on GitHub. */}
+              <div
+                role="note"
+                aria-labelledby="beta-safety-notice"
+                className="mt-6 rounded-md border border-amber-500/40 bg-amber-500/5 p-4 text-sm"
+              >
+                <p id="beta-safety-notice" className="font-semibold">
+                  Beta safety notice
+                </p>
+                <p className="mt-2">
+                  An integrity issue has been identified in the recursive folder-removal mechanism
+                  included in this beta release.
+                </p>
+                <p className="mt-2">
+                  Under certain concurrent filesystem changes, a folder-removal operation may affect
+                  content outside the intended folder.
+                </p>
+                <p className="mt-2">
+                  The issue has been reproduced in controlled development testing. Reproduction in the
+                  packaged beta application has not yet been established, and no related field
+                  incidents are currently known.
+                </p>
+                <p className="mt-2">
+                  As a precaution, we recommend avoiding folder-removal operations in this beta and
+                  maintaining current backups of important data.
+                </p>
+                <p className="mt-2">Corrective work is underway.</p>
+                <p className="mt-3">
+                  <a
+                    href={RELEASE.url}
+                    {...EXTERNAL}
+                    className="text-primary underline-offset-4 hover:underline"
+                  >
+                    View the release on GitHub
                   </a>
-                </Button>
+                </p>
               </div>
               <p className="mt-4 text-sm text-muted-foreground">
                 The installer and its source code are published together on GitHub, in the release{" "}
