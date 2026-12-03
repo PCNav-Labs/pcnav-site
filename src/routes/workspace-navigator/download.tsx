@@ -140,8 +140,8 @@ function BetaReleasePage() {
                   content outside the intended folder.
                 </p>
                 <p className="mt-2">
-                  The issue has been reproduced in controlled development testing. Reproduction in the
-                  packaged beta application has not yet been established, and no related field
+                  The issue has been reproduced in controlled development testing. Reproduction in
+                  the packaged beta application has not yet been established, and no related field
                   incidents are currently known.
                 </p>
                 <p className="mt-2">
